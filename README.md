@@ -4,13 +4,12 @@
 <div align="center">
 
 ![Python](https://img.shields.io/badge/python-3.8+-blue.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![Status](https://img.shields.io/badge/status-active-success.svg)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-red.svg)
 
 **基于机器学习的智能客户流失预测与风险评估系统**
 
-[功能演示](#功能演示) • [快速开始](#快速开始) • [项目结构](#项目结构) • [模型性能](#模型性能) • [技术栈](#技术栈)
+[项目概述](#项目概述) • [功能演示](#功能演示) • [快速开始](#快速开始) • [项目结构](#项目结构) • [模型性能](#模型性能) • [技术栈](#技术栈) • [数据说明](#数据说明)
 
 </div>
 
