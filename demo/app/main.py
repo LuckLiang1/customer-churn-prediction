@@ -5,10 +5,10 @@ from model_loader import ChurnPredictor
 # ------------------------- 1. 页面基础配置 -------------------------
 st.set_page_config(page_title="客户流失风险预测系统", layout="wide")
 st.title("📊 客户流失风险预测系统")
-st.markdown("""
-**基于XGBoost模型 & 特征重要性分析**  
-本系统仅需**5个核心特征**（贡献近80%预测力），即可精准评估流失风险。
-""")
+# st.markdown("""
+# **基于XGBoost模型 & 特征重要性分析**  
+# 本系统仅需**5个核心特征**（贡献近80%预测力），即可精准评估流失风险。
+# """)
 
 # ------------------------- 2. 初始化预测器（关键步骤！）---------------------
 # 使用缓存，避免每次交互都重新加载模型
@@ -99,7 +99,6 @@ tech_support = st.sidebar.selectbox(
 )
 
 st.sidebar.markdown("---")
-st.sidebar.caption("💡 仅需以上5项，系统即可生成80%以上的预测准确度。")
 
 # 一键填充按钮（使用回调函数）
 st.sidebar.markdown("**快速体验:**")
@@ -154,175 +153,176 @@ if predict_button or st.session_state.has_predicted:
     st.subheader("📈 风险评估总览")
     with st.container():
         # 第一行：概率和等级并排
-        col1, col2 = st.columns([2, 1])
+        # col1, col2 = st.columns([2, 1])
         
-        with col1:
-            # 流失概率卡片 
-            st.markdown("### 流失概率")
-            
-            # 创建更清晰的进度条显示
-            churn_percentage = result['churn_probability'] * 100
-            
-            # 使用columns创建更好的布局
-            prob_col1, prob_col2 = st.columns([3, 1])
-            
-            with prob_col1:
-                # 主进度条
-                st.progress(
-                    float(result['churn_probability']),
-                    text=f"{churn_percentage:.1f}%"
-                )
-            
-            with prob_col2:
-                # 概率数值突出显示
-                st.markdown(f"""
-                <div style="text-align: center; padding: 8px; background: {'#ffebee' if churn_percentage > 50 else '#fff3e0' if churn_percentage > 20 else '#e8f5e9'}; 
-                            border-radius: 8px; border: 2px solid {'#f44336' if churn_percentage > 50 else '#ff9800' if churn_percentage > 20 else '#4caf50'};">
-                    <div style="font-size: 20px; font-weight: bold; color: {'#d32f2f' if churn_percentage > 50 else '#f57c00' if churn_percentage > 20 else '#388e3c'}">
-                        {churn_percentage:.1f}%
-                    </div>
-                </div>
-                """, unsafe_allow_html=True)
-            
-            # 概率解读 - 使用不同的emoji和颜色
-            if churn_percentage < 20:
-                st.success("✅ 低风险：客户状态稳定")
-            elif churn_percentage < 50:
-                st.warning("⚠️ 中等风险：需要关注")
-            else:
-                st.error("🚨 高风险：急需干预")
+        # with col1:
+        # 流失概率卡片 
+        st.markdown("### 流失概率")
         
-        with col2:
-            # 风险等级卡片
-            st.markdown("### 风险等级")
+        # 创建更清晰的进度条显示
+        churn_percentage = result['churn_probability'] * 100
+        
+        # 使用columns创建更好的布局
+        # prob_col1, prob_col2 = st.columns([3, 1])
+        prob_col1 = st.columns(1)[0]
+        
+        with prob_col1:
+            # 主进度条
+            st.progress(
+                float(result['churn_probability']),
+                text=f"{churn_percentage:.1f}%"
+            )
+
+                
+        # with prob_col2:
+        #     # 概率数值突出显示
+        #     st.markdown(f"""
+        #     <div style="text-align: center; padding: 8px; background: {'#ffebee' if churn_percentage > 50 else '#fff3e0' if churn_percentage > 20 else '#e8f5e9'}; 
+        #                 border-radius: 8px; border: 2px solid {'#f44336' if churn_percentage > 50 else '#ff9800' if churn_percentage > 20 else '#4caf50'};">
+        #         <div style="font-size: 20px; font-weight: bold; color: {'#d32f2f' if churn_percentage > 50 else '#f57c00' if churn_percentage > 20 else '#388e3c'}">
+        #             {churn_percentage:.1f}%
+        #         </div>
+        #     </div>
+        #     """, unsafe_allow_html=True)
+        
+        # 概率解读 - 使用不同的emoji和颜色
+        if churn_percentage < 20:
+            st.success("✅ 低风险：客户状态稳定")
+        elif churn_percentage < 50:
+            st.warning("⚠️ 中等风险：需要关注")
+        else:
+            st.error("🚨 高风险：急需干预")
+        
+        # with col2:
+        #     # 风险等级卡片
+        #     st.markdown("### 风险等级")
             
-            # 根据风险级别使用不同样式
-            risk_config = {
-                "紧急高风险": {"icon": "🚨", "color": "#d32f2f", "bg_color": "#ffebee"},
-                "高风险": {"icon": "⚠️", "color": "#f57c00", "bg_color": "#fff3e0"},
-                "关注中": {"icon": "🔍", "color": "#ffb300", "bg_color": "#fff8e1"},
-                "中等风险": {"icon": "⚠️", "color": "#ffb300", "bg_color": "#fff3e0"},
-                "低风险": {"icon": "✅", "color": "#388e3c", "bg_color": "#e8f5e9"}
-            }
+        #     # 根据风险级别使用不同样式
+        #     risk_config = {
+        #         "紧急高风险": {"icon": "🚨", "color": "#d32f2f", "bg_color": "#ffebee"},
+        #         "高风险": {"icon": "⚠️", "color": "#f57c00", "bg_color": "#fff3e0"},
+        #         "关注中": {"icon": "🔍", "color": "#ffb300", "bg_color": "#fff8e1"},
+        #         "中等风险": {"icon": "⚠️", "color": "#ffb300", "bg_color": "#fff3e0"},
+        #         "低风险": {"icon": "✅", "color": "#388e3c", "bg_color": "#e8f5e9"}
+        #     }
             
-            risk_level = result['risk_level']
-            config = risk_config.get(risk_level, {"icon": "📊", "color": "#1976d2", "bg_color": "#e3f2fd"})
+        #     risk_level = result['risk_level']
+        #     config = risk_config.get(risk_level, {"icon": "📊", "color": "#1976d2", "bg_color": "#e3f2fd"})
             
-            risk_html = f"""
-            <div style="text-align: center; padding: 20px; border-radius: 10px; 
-                        background: {config['bg_color']}; 
-                        border: 2px solid {config['color']}; 
-                        margin: 5px 0;">
-                <div style="font-size: 32px; margin-bottom: 10px;">{config['icon']}</div>
-                <div style="font-size: 22px; font-weight: bold; color: {config['color']};">
-                    {risk_level}
-                </div>
-            </div>
-            """
-            st.markdown(risk_html, unsafe_allow_html=True)
+        #     risk_html = f"""
+        #     <div style="text-align: center; padding: 20px; border-radius: 10px; 
+        #                 background: {config['bg_color']}; 
+        #                 border: 2px solid {config['color']}; 
+        #                 margin: 5px 0;">
+        #         <div style="font-size: 32px; margin-bottom: 10px;">{config['icon']}</div>
+        #         <div style="font-size: 22px; font-weight: bold; color: {config['color']};">
+        #             {risk_level}
+        #         </div>
+        #     </div>
+        #     """
+        #     st.markdown(risk_html, unsafe_allow_html=True)
         
         # 第二行：建议行动和潜在损失
         st.markdown("---")
-        col3, col4 = st.columns([2, 1])
+        # col3, col4 = st.columns([2, 1])     
+        # with col3:
+        # 建议行动卡片
+        st.markdown("### 建议行动")
         
-        with col3:
-            # 建议行动卡片
-            st.markdown("### 建议行动")
-            
-            # 根据风险级别确定行动紧迫性
-            if churn_percentage > 50:
-                urgency_icon = "⏰ 立即行动"
-                urgency_color = "#d32f2f"
-            elif churn_percentage > 20:
-                urgency_icon = "📅 本周安排"
-                urgency_color = "#f57c00"
-            else:
-                urgency_icon = "📋 常规维护"
-                urgency_color = "#388e3c"
-            
-            action_html = f"""
-            <div style="background: #e3f2fd; border-radius: 8px; padding: 16px; margin: 8px 0; 
-                        border-left: 5px solid #2196f3;">
-                <div style="display: flex; align-items: center; margin-bottom: 8px;">
-                    <span style="font-size: 20px; margin-right: 10px;">🎯</span>
-                    <div>
-                        <div style="font-size: 18px; font-weight: bold; color: #1976d2;">
-                            {result['recommended_action']}
-                        </div>
-                        <div style="font-size: 14px; color: #666; margin-top: 4px;">
-                            <span style="color: {urgency_color}; font-weight: bold;">{urgency_icon}</span>
-                        </div>
+        # 根据风险级别确定行动紧迫性
+        if churn_percentage > 50:
+            urgency_icon = "⏰ 立即行动"
+            urgency_color = "#d32f2f"
+        elif churn_percentage > 20:
+            urgency_icon = "📅 本周安排"
+            urgency_color = "#f57c00"
+        else:
+            urgency_icon = "📋 常规维护"
+            urgency_color = "#388e3c"
+        
+        action_html = f"""
+        <div style="background: #e3f2fd; border-radius: 8px; padding: 16px; margin: 8px 0; 
+                    border-left: 5px solid #2196f3;">
+            <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                <span style="font-size: 20px; margin-right: 10px;">🎯</span>
+                <div>
+                    <div style="font-size: 18px; font-weight: bold; color: #1976d2;">
+                        {result['recommended_action']}
+                    </div>
+                    <div style="font-size: 14px; color: #666; margin-top: 4px;">
+                        <span style="color: {urgency_color}; font-weight: bold;">{urgency_icon}</span>
                     </div>
                 </div>
             </div>
-            """
-            st.markdown(action_html, unsafe_allow_html=True)
-            
-            # 如果是高风险，添加紧迫性提示
-            if churn_percentage > 50:
-                st.error("⏰ 建议在24小时内采取行动")
-            elif churn_percentage > 20:
-                st.warning("📅 建议在本周内安排跟进")
+        </div>
+        """
+        st.markdown(action_html, unsafe_allow_html=True)
         
-        with col4:
-            # 潜在损失/客户价值卡片
-            if result['predicted_ltv_loss'] > 0:
-                st.markdown("### 潜在损失")
+        # 如果是高风险，添加紧迫性提示
+        if churn_percentage > 50:
+            st.error("⏰ 建议在24小时内采取行动")
+        elif churn_percentage > 20:
+            st.warning("📅 建议在本周内安排跟进")
+        
+        # with col4:
+        #     # 潜在损失/客户价值卡片
+        #     if result['predicted_ltv_loss'] > 0:
+        #         st.markdown("### 潜在损失")
                 
-                loss_value = result['predicted_ltv_loss']
-                loss_html = f"""
-                <div style="background: linear-gradient(135deg, #ffebee, #ffcdd2); 
-                            border-radius: 8px; padding: 18px; margin: 8px 0; 
-                            text-align: center; border: 2px solid #f44336;">
-                    <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
-                        <span style="font-size: 24px; margin-right: 10px;">💸</span>
-                        <div>
-                            <div style="font-size: 28px; font-weight: bold; color: #d32f2f;">
-                                ${loss_value:,.2f}
-                            </div>
-                            <div style="font-size: 14px; color: #666; margin-top: 4px;">
-                                预计LTV损失
-                            </div>
-                        </div>
-                    </div>
-                    <div style="font-size: 12px; color: #999; margin-top: 8px;">
-                        基于客户历史数据和行业基准估算
-                    </div>
-                </div>
-                """
-                st.markdown(loss_html, unsafe_allow_html=True)
-            else:
-                st.markdown("### 客户价值")
+        #         loss_value = result['predicted_ltv_loss']
+        #         loss_html = f"""
+        #         <div style="background: linear-gradient(135deg, #ffebee, #ffcdd2); 
+        #                     border-radius: 8px; padding: 18px; margin: 8px 0; 
+        #                     text-align: center; border: 2px solid #f44336;">
+        #             <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+        #                 <span style="font-size: 24px; margin-right: 10px;">💸</span>
+        #                 <div>
+        #                     <div style="font-size: 28px; font-weight: bold; color: #d32f2f;">
+        #                         ${loss_value:,.2f}
+        #                     </div>
+        #                     <div style="font-size: 14px; color: #666; margin-top: 4px;">
+        #                         预计LTV损失
+        #                     </div>
+        #                 </div>
+        #             </div>
+        #             <div style="font-size: 12px; color: #999; margin-top: 8px;">
+        #                 基于客户历史数据和行业基准估算
+        #             </div>
+        #         </div>
+        #         """
+        #         st.markdown(loss_html, unsafe_allow_html=True)
+        #     else:
+        #         st.markdown("### 客户价值")
                 
-                # 估算客户价值
-                try:
-                    ltv_value = predictor.get_estimated_ltv(st.session_state['tenure'])
-                    value_color = "#388e3c" if ltv_value > 1000 else "#ff9800"
-                    value_icon = "💰" if ltv_value > 1000 else "💎"
+        #         # 估算客户价值
+        #         try:
+        #             ltv_value = predictor.get_estimated_ltv(st.session_state['tenure'])
+        #             value_color = "#388e3c" if ltv_value > 1000 else "#ff9800"
+        #             value_icon = "💰" if ltv_value > 1000 else "💎"
                     
-                    value_html = f"""
-                    <div style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9); 
-                                border-radius: 8px; padding: 18px; margin: 8px 0; 
-                                text-align: center; border: 2px solid #4caf50;">
-                        <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
-                            <span style="font-size: 24px; margin-right: 10px;">{value_icon}</span>
-                            <div>
-                                <div style="font-size: 28px; font-weight: bold; color: {value_color};">
-                                    ${ltv_value:,}
-                                </div>
-                                <div style="font-size: 14px; color: #666; margin-top: 4px;">
-                                    预计客户终身价值
-                                </div>
-                            </div>
-                        </div>
-                        <div style="font-size: 12px; color: #999; margin-top: 8px;">
-                            基于在网时长和平均消费估算
-                        </div>
-                    </div>
-                    """
-                    st.markdown(value_html, unsafe_allow_html=True)
-                except:
-                    st.info("💰 客户价值估算暂不可用")
+        #             value_html = f"""
+        #             <div style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9); 
+        #                         border-radius: 8px; padding: 18px; margin: 8px 0; 
+        #                         text-align: center; border: 2px solid #4caf50;">
+        #                 <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+        #                     <span style="font-size: 24px; margin-right: 10px;">{value_icon}</span>
+        #                     <div>
+        #                         <div style="font-size: 28px; font-weight: bold; color: {value_color};">
+        #                             ${ltv_value:,}
+        #                         </div>
+        #                         <div style="font-size: 14px; color: #666; margin-top: 4px;">
+        #                             预计客户终身价值
+        #                         </div>
+        #                     </div>
+        #                 </div>
+        #                 <div style="font-size: 12px; color: #999; margin-top: 8px;">
+        #                     基于在网时长和平均消费估算
+        #                 </div>
+        #             </div>
+        #             """
+        #             st.markdown(value_html, unsafe_allow_html=True)
+        #         except:
+        #             st.info("💰 客户价值估算暂不可用")
 
     # 添加分隔线
     st.markdown("---")

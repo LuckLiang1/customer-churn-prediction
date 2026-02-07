@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # 电信客户流失预测系统
 
 <div align="center">
@@ -308,22 +308,10 @@ evaluator.print_classification_report(y_test, y_pred, target_names=['未流失',
 
 ### 传统部署
 
-1. **安装依赖**
 
-```bash
-pip install -r requirements.txt
-```
+**访问应用**
 
-2. **运行应用**
-
-```bash
-cd demo/app
-streamlit run main.py --server.port 8501
-```
-
-3. **访问应用**
-
-打开浏览器访问：`http://localhost:8501`
+streamlit链接：https://customer-churn-prediction-demo.streamlit.app
 
 ---
 
@@ -344,6 +332,4 @@ streamlit run main.py --server.port 8501
 **如果这个项目对你有帮助，请给一个⭐️ Star！**
 
 </div>
-=======
-# customer-churn-prediction
->>>>>>> 69b56fd9b67201b6b2dcbcb0b29a344930b293f5
+
